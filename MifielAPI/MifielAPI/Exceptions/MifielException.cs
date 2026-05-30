@@ -21,18 +21,15 @@ namespace MifielAPI.Exceptions
         {
         }
 
-        protected MifielException(SerializationInfo info, StreamingContext context)
-          : base(info, context)
-        {
-        }
-
         public MifielException(string message, string httpResponse) : base(message)
         {
+#pragma warning disable RCS1075 // Avoid empty catch clause that catches System.Exception
             try
             {
                 MifielError = Utils.MifielUtils.ConvertJsonToObject<MifielError>(httpResponse);
             }
             catch (Exception) { }
+#pragma warning restore RCS1075 // Avoid empty catch clause that catches System.Exception
         }
     }
 }
